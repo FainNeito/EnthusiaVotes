@@ -46,7 +46,7 @@ class EnthusiaVotesPlugin : JavaPlugin() {
 
         server.commandMap.register(
             "evadmin",
-            EVAdminBukkitCommand(services.evAdminCommand),
+            EVAdminBukkitCommand(services.evAdminCommand, services.lang, dataFolder.resolve("lang/en_US.yml")),
         )
 
         server.commandMap.register(

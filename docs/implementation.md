@@ -42,7 +42,7 @@ All commands use `server.commandMap.register(name, command)` — never `getComma
 | `vote` | `enthusiavotes.vote` (default) | Stats + vote links; routes Bedrock to Cumulus form |
 | `votesites` | `enthusiavotes.vote` (default) | Vote site menu |
 | `votetop` | `enthusiavotes.vote` (default) | Top 10 leaderboard; async DB query |
-| `evadmin` | `enthusiavotes.admin` | forceparty, stats, party |
+| `evadmin` | `enthusiavotes.admin` | forceparty, stats, party, reload. Reload re-reads message templates from lang/en_US.yml. |
 
 ## Database
 

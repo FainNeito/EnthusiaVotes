@@ -1,10 +1,8 @@
 package net.badgersmc.votes.application
 
 import net.badgersmc.nexus.i18n.LangService
-import net.badgersmc.votes.domain.VotePartyState
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.JoinConfiguration
-import java.util.UUID
 
 class EVAdminCommand(
     private val votePartyService: VotePartyService,
@@ -14,7 +12,7 @@ class EVAdminCommand(
     private val header get() = lang.msg("admin.header")
     private val unknown get() = lang.msg("admin.unknown_subcommand")
 
-    fun execute(playerName: String, playerUuid: UUID, args: List<String>): Component {
+    fun execute(args: List<String>): Component {
         if (args.isEmpty()) return unknown
         return when (args[0].lowercase()) {
             "forceparty" -> forceParty()

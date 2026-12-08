@@ -28,7 +28,7 @@ votesites:
 
 admin:
   header: "<shadow:#000000:1><gold>=== EnthusiaVotes Admin ===</gold></shadow>"
-  unknown_subcommand: "<red>Unknown subcommand. Use forceparty, stats, or reload.</red>"
+  unknown_subcommand: "<red>Unknown subcommand. Use forceparty, stats, party, or reload.</red>"
   forceparty:
     success: "<shadow:#000000:1><green>Vote Party manually activated!</green></shadow>"
   stats:
