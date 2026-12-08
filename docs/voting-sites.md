@@ -27,7 +27,7 @@ Link-only entries are intentionally excluded from the all-sites reward requireme
 ## Verification and release state
 
 - Listing pages and IDs were checked against public Enthusia pages or the owner-provided listing IDs on December 8, 2026.
-- Official documentation confirms MCServer-List.com uses `mcserver-list.com`, MinecraftServers.me uses `MinecraftServers.me`, and Minecraft-Servers.gg requires its own MCL-Votifier plugin.
-- `BestMCServerList`, `CraftVote`, and `TopMinecraftServers` use the service names present in the project's existing voting-site preset references / setup notes.
+- Official setup guides confirm MCServer-List.com uses `mcserver-list.com` ([guide](https://mcserver-list.com/guides/how-to-set-up-votifier)), MinecraftServers.me uses `MinecraftServers.me` ([guide](https://minecraftservers.me/guides/votifier-setup)), BestMCServerList uses `BestMCServerList` ([guide](https://bestmcserverlist.net/guides/minecraft-vote-rewards-votingplugin)), and CraftVote uses `CraftVote` ([guide](https://craftvote.com/blog/votingplugin-setup)).
+- TopMinecraftServers uses the project's existing `TopMinecraftServers` preset. Minecraft-Servers.gg documents its own MCL-Votifier plugin rather than NuVotifier delivery ([guide](https://minecraft-servers.gg/mcl-votifier-plugin)).
 - No build or tests were run for this configuration and command-display change.
 - This is not deployed. No plugin restart or server restart was performed.
