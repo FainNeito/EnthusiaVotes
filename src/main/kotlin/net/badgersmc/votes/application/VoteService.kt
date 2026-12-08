@@ -4,7 +4,6 @@ import net.badgersmc.nexus.i18n.LangService
 import net.badgersmc.votes.domain.PlayerStats
 import net.badgersmc.votes.domain.VoteParty
 import net.badgersmc.votes.domain.VoteRecord
-import net.badgersmc.votes.infrastructure.config.VoteConfig
 import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.Sound
@@ -16,7 +15,7 @@ class VoteService(
     private val broadcaster: VoteBroadcaster,
     private val goldDelivery: GoldDelivery,
     private val votePartyService: VotePartyService,
-    private val config: VoteConfig,
+    private val config: VoteSettings,
     private val lang: LangService,
 ) {
     private val voteSound: Sound by lazy { parseSound(config.voteSound) }

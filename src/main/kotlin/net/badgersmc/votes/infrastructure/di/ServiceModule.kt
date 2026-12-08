@@ -14,7 +14,6 @@ import net.badgersmc.votes.infrastructure.bukkit.VotifierVoteListener
 import net.badgersmc.votes.infrastructure.config.VoteConfig
 import net.badgersmc.votes.infrastructure.config.MariaDbConfig
 import net.badgersmc.votes.infrastructure.config.StorageConfig
-import net.badgersmc.votes.infrastructure.config.VoteSite
 import net.badgersmc.votes.infrastructure.config.VoteSitePresets
 import net.badgersmc.votes.infrastructure.form.BedrockVoteForm
 import net.badgersmc.votes.infrastructure.i18n.EnthusiaVotesLang
@@ -139,7 +138,14 @@ class ServiceModule(
     }
 
     val votePartyService: VotePartyService by lazy {
-        VotePartyService(voteConfig, plugin, voteRepository, votePartySpeaker)
+        VotePartyService(
+            config = voteConfig,
+            scheduleDeactivation = { duration, task ->
+                plugin.server.scheduler.runTaskLater(plugin, task, duration.seconds * 20)
+            },
+            voteRepository = voteRepository,
+            speaker = votePartySpeaker,
+        )
     }
 
     val voteReminder: VoteReminder by lazy {
