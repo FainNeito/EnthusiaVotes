@@ -3,7 +3,7 @@
 prefix: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E>[Votes]</gradient></shadow> "
 
 vote:
-  reminder: "<shadow:#000000:1><gradient:#FF7272:#FFC976>▶</gradient> <yellow>Don't forget to vote! Total server votes: <white><total></white>  <click:run_command:'/votesites'><green>[Click to see sites]</green></click></yellow></shadow>"
+  reminder: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>[Broadcast]</bold></gradient> <#FFF1D6>Vote for Enthusia! Lifetime votes: <#FFC62E><total></#FFC62E></#FFF1D6> <click:run_command:'/votesites'><#FFD36A><bold>[Vote Sites]</bold></#FFD36A></click></shadow>"
   stats:
     header: "<shadow:#000000:1><gold>▶</gold> <yellow>Your Vote Stats, <player></yellow></shadow>"
     total: "<shadow:#000000:1> <gray>Total Votes:</gray> <white><total></white></shadow>"
