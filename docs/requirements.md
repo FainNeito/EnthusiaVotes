@@ -42,3 +42,6 @@
 
 ### REQ-013 — MiniMessage shadow text
 **Ubiquitous.** THE SYSTEM SHALL use Adventure MiniMessage serialization with shadow wrapper for all user-facing messages matching the EnthusiaMarket presentation style.
+
+### REQ-014 — Vote broadcast lifetime total
+**Event-driven.** WHEN a vote is recorded, THE SYSTEM SHALL broadcast one Enthusia-themed message containing the voter, voting service, updated server-wide lifetime vote total, and the player's current streak; WHEN a mining multiplier is active, THE MESSAGE SHALL include its multiplier and duration. The server total includes votes cast by all players and includes the newly recorded vote.

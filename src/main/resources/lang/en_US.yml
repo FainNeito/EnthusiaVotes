@@ -1,6 +1,6 @@
 # EnthusiaVotes — en_US locale.
 
-prefix: "<gradient:#FF7272:#FFC976><shadow:#000000:1>[Vot</shadow></gradient><#FFC976><shadow:#000000:1>es]</shadow></#FFC976> "
+prefix: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E>[Votes]</gradient></shadow> "
 
 vote:
   reminder: "<shadow:#000000:1><gradient:#FF7272:#FFC976>▶</gradient> <yellow>Don't forget to vote! Total server votes: <white><total></white>  <click:run_command:'/votesites'><green>[Click to see sites]</green></click></yellow></shadow>"
@@ -39,14 +39,14 @@ admin:
     inactive: "<shadow:#000000:1><gold>Vote Party Status</gold>: <gray><current>/<threshold> votes (<remaining> to go)</gray></shadow>"
 
 voteparty:
-  broadcast: "<shadow:#000000:1><gradient:gold:yellow>VOTE PARTY!</gradient> Mining multipliers are now <gold>doubled</gold> for <aqua><minutes> minutes</aqua>!</shadow>"
-  reward_message: "<shadow:#000000:1><yellow><player></yellow> voted on <aqua><service></aqua>!<streak_text></shadow>"
-  reward_message_multiplier: "<shadow:#000000:1><yellow><player></yellow> voted on <aqua><service></aqua>!<streak_text> — <gold><multiplier>x mining for 20m!</gold></shadow>"
-  streak_suffix: "<shadow:#000000:1> <gray>Streak: <streak> 🔥</gray></shadow>"
+  broadcast: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>✦ VOTE PARTY! ✦</bold></gradient> <#FFF1D6>Mining multipliers are now <#FFC62E><bold>doubled</bold></#FFC62E> for <#FFC62E><minutes> minutes</#FFC62E>!</#FFF1D6></shadow>"
+  reward_message: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>[Broadcast]</bold></gradient> <white>Thanks <#FF7A00><player></#FF7A00> for voting on <#FFD36A><service></#FFD36A>!</white> <#E8DDCF>Server lifetime votes: <#FFC62E><server_total></#FFC62E>. <#D2C8BC>Streak:</#D2C8BC> <#FFC62E><streak></#FFC62E></#E8DDCF></shadow>"
+  reward_message_multiplier: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>[Broadcast]</bold></gradient> <white>Thanks <#FF7A00><player></#FF7A00> for voting on <#FFD36A><service></#FFD36A>!</white> <#E8DDCF>Server lifetime votes: <#FFC62E><server_total></#FFC62E>. <#D2C8BC>Streak:</#D2C8BC> <#FFC62E><streak></#FFC62E> <dark_gray>•</dark_gray> <green><multiplier>x mining for 20m!</green></#E8DDCF></shadow>"
+  streak_suffix: "<shadow:#000000:1> <#D2C8BC>Streak:</#D2C8BC> <#FFC62E><streak></#FFC62E></shadow>"
   multiplier_info: "<shadow:#000000:1><gray>Streak 3-6: 1.5x | 7-29: 2x | 30+: 3x | VoteParty: 2x</gray></shadow>"
   mining_multiplier_active: "<shadow:#000000:1><green>Mining multiplier active: <multiplier>x</green></shadow>"
   offline_delivery: "<shadow:#000000:1><green>You received <gold><amount> Raw Gold</gold> from previous votes!</green></shadow>"
-  all_sites_bonus: "<shadow:#000000:1><gradient:#FF7272:#FFC976>✦ ALL SITES COMPLETE!</gradient> <green>+<gold><bonus> Bonus Gold</gold> for voting on all sites today!</green></shadow>"
+  all_sites_bonus: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>✦ ALL SITES COMPLETE! ✦</bold></gradient> <green>+<#FFC62E><bold><bonus> Bonus Gold</bold></#FFC62E> for voting on all sites today!</green></shadow>"
 
 bedrock:
   form:

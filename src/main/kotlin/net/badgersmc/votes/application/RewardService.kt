@@ -2,7 +2,6 @@ package net.badgersmc.votes.application
 
 import net.badgersmc.nexus.i18n.LangService
 import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.minimessage.MiniMessage
 import java.util.UUID
 
 class RewardService(
@@ -55,25 +54,25 @@ class RewardService(
         gold: Int,
         multiplier: Double,
         streak: Int,
+        serverTotalVotes: Int,
         serviceName: String,
     ): Component {
-        val streakText = MiniMessage.miniMessage().serialize(
-            lang.msg("voteparty.streak_suffix", "streak" to streak.toString())
-        )
         return if (multiplier > 1.0) {
             lang.msg(
                 "voteparty.reward_message_multiplier",
                 "player" to playerName,
                 "service" to serviceName,
                 "multiplier" to multiplier.toString(),
-                "streak_text" to streakText,
+                "server_total" to serverTotalVotes.toString(),
+                "streak" to streak.toString(),
             )
         } else {
             lang.msg(
                 "voteparty.reward_message",
                 "player" to playerName,
                 "service" to serviceName,
-                "streak_text" to streakText,
+                "server_total" to serverTotalVotes.toString(),
+                "streak" to streak.toString(),
             )
         }
     }

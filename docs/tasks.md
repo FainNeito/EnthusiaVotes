@@ -158,6 +158,14 @@
 - [x] `.github/workflows/release.yml` — tag-push trigger (`v*`), Java 21, shadowJar
 - [x] Code injection fixed: `RELEASE_VERSION` env var instead of template expansion
 
+### TASK-019 — Enthusia vote broadcast with server total
+**Tag:** TDD
+**References:** REQ-001, REQ-013, REQ-014
+**Evidence:** Source review and `git diff --check` passed; automated tests and build not run. Not deployed.
+- [x] Broadcast a single combined vote message with the player, voting service, updated server-wide lifetime total, and streak
+- [x] Include mining multiplier and duration when active; use orange/gold Enthusia colors
+- [x] Document fork-to-parent synchronization in `AGENTS.md`
+
 ## Pending
 
 *(all tasks complete)*

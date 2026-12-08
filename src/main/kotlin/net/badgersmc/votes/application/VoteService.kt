@@ -80,7 +80,14 @@ class VoteService(
         val baseMultiplier = rewardService.getMiningMultiplier(playerUuid)
         val multiplier = if (allSitesComplete) baseMultiplier + config.allSitesBonusMultiplier else baseMultiplier
 
-        val message = rewardService.buildVoteMessage(playerName, gold, multiplier, newStats.currentStreak, serviceName)
+        val message = rewardService.buildVoteMessage(
+            playerName,
+            gold,
+            multiplier,
+            newStats.currentStreak,
+            repo.getTotalServerVotes(),
+            serviceName,
+        )
         broadcaster.broadcastVote(message)
 
         return VoteResult(
