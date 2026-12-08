@@ -33,9 +33,14 @@ data class VoteConfig(
     val enabledServices: List<String> = emptyList(),
     val storageConfig: StorageConfig = StorageConfig(),
     val voteSites: List<VoteSite> = listOf(
-        VoteSite("Planet Minecraft", "https://www.planetminecraft.com/server/badgersmc/vote/", "PlanetMinecraft"),
-        VoteSite("MinecraftServers.org", "https://minecraftservers.org/vote/123456", "MinecraftServers.org"),
-        VoteSite("Minecraft-MP", "https://minecraft-mp.com/server/123456/vote/", "Minecraft-MP"),
-        VoteSite("TopG", "https://topg.org/minecraft-servers/server-123456/vote", "TopG"),
+        VoteSite("MinecraftServers.org", "https://minecraftservers.org/vote/690289", "MinecraftServers.org"),
+        VoteSite("Minecraft-MP", "https://minecraft-mp.com/server/366134/vote/", "Minecraft-MP.com"),
+        VoteSite("MCServer-List.com", "https://mcserver-list.com/vote/67", "mcserver-list.com"),
+        VoteSite("Top Minecraft Servers", "https://topminecraftservers.org/vote/44909", "TopMinecraftServers"),
+        VoteSite("MinecraftServers.me", "https://minecraftservers.me/server/enthusia.smp.42542/vote", "MinecraftServers.me"),
+        VoteSite("BestMCServerList", "https://bestmcserverlist.net/server/enthusia-net/vote", "BestMCServerList"),
+        VoteSite("CraftVote", "https://craftvote.com/server/enthusia-smp/vote", "CraftVote"),
+        VoteSite("Minecraft-Servers.gg", "https://minecraft-servers.gg/server/8228-enthusia-net/vote"),
+        VoteSite("MineList.net", "https://minelist.net/vote/5462"),
     ),
 )

@@ -32,8 +32,9 @@ class VoteCommand(
         )
 
         for (site in voteConfig.voteSites) {
-            val voted = site.serviceName.isNotBlank() && site.serviceName in todaysServices
-            if (voted) {
+            if (site.serviceName.isBlank()) {
+                lines.add(lang.msg("vote.stats.site_entry_untracked", "name" to site.name, "url" to site.url))
+            } else if (site.serviceName in todaysServices) {
                 lines.add(lang.msg("vote.stats.site_entry_voted", "name" to site.name))
             } else {
                 lines.add(lang.msg("vote.stats.site_entry_unvoted", "name" to site.name, "url" to site.url))

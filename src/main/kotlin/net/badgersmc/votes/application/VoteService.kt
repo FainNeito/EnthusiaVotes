@@ -46,10 +46,11 @@ class VoteService(
             // Audio cue for individual vote (tabbed-out voters)
             try { player.playSound(player.location, voteSound, 1.0f, 1.0f) } catch (_: Exception) {}
 
-            // Check if they voted on all configured sites today (match by serviceName)
+            // Only sites with a Votifier service name can be checked for a vote.
             val todaysServices = repo.getTodaysServices(playerUuid)
-            val matchedSites = config.voteSites.count { it.serviceName.isNotBlank() && it.serviceName in todaysServices }
-            allSitesComplete = matchedSites >= config.voteSites.size && config.voteSites.isNotEmpty()
+            val trackedSites = config.voteSites.filter { it.serviceName.isNotBlank() }
+            val matchedSites = trackedSites.count { it.serviceName in todaysServices }
+            allSitesComplete = trackedSites.isNotEmpty() && matchedSites >= trackedSites.size
             if (allSitesComplete) {
                 gold += config.allSitesBonusGold
                 try { player.playSound(player.location, allSitesSound, 1.0f, 1.0f) } catch (_: Exception) {}
