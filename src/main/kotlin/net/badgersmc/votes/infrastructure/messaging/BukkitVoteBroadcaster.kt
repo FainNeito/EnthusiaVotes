@@ -16,10 +16,12 @@ class BukkitVoteBroadcaster(private val repository: VoteRepository) : VoteBroadc
         if (enabled) muted.remove(playerId) else muted.add(playerId)
     }
 
-    override fun broadcastVote(message: Component) {
+    override fun broadcastVote(message: Component, includeConsole: Boolean) {
         val server = Bukkit.getServer()
-        server.consoleSender.sendMessage(message)
-        server.onlinePlayers.filter { broadcastsEnabled(it.uniqueId) }.forEach { it.sendMessage(message) }
+        if (includeConsole) server.consoleSender.sendMessage(message)
+        for (player in server.onlinePlayers) {
+            if (broadcastsEnabled(player.uniqueId)) player.sendMessage(message)
+        }
     }
 
     override fun broadcastVoteParty(message: Component) {

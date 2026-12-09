@@ -18,6 +18,6 @@ class VoteReminder(
 
     override fun run() {
         val total = voteRepository.getTotalServerVotes()
-        broadcaster.broadcastVote(lang.msg("vote.reminder", "total" to total.toString()))
+        broadcaster.broadcastVote(lang.msg("vote.reminder", "total" to total.toString()), includeConsole = false)
     }
 }

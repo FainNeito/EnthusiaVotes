@@ -3,6 +3,7 @@ package net.badgersmc.votes.application
 import net.badgersmc.nexus.i18n.LangService
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.JoinConfiguration
+import net.kyori.adventure.text.minimessage.MiniMessage
 import java.time.YearMonth
 import java.time.ZoneOffset
 
@@ -10,6 +11,8 @@ class VoteTopCommand(
     private val voteRepository: VoteRepository,
     private val lang: LangService,
 ) {
+    private val miniMessage = MiniMessage.miniMessage()
+
     fun monthly(previous: Boolean = false, limit: Int = 10): Component {
         val month = YearMonth.now(ZoneOffset.UTC).minusMonths(if (previous) 1 else 0)
         val start = month.atDay(1).atStartOfDay().toInstant(ZoneOffset.UTC)
@@ -21,7 +24,7 @@ class VoteTopCommand(
             lines.add(lang.msg(
                 "votetop.month_entry",
                 "rank" to (index + 1).toString(),
-                "player" to entry.playerName,
+                "player" to miniMessage.escapeTags(entry.playerName),
                 "votes" to entry.votes.toString(),
             ))
         }
@@ -34,8 +37,10 @@ class VoteTopCommand(
         val lines = mutableListOf(lang.msg("votetop.header"))
 
         for ((i, stats) in topVoters.withIndex()) {
-            val name = voteRepository.getLatestVoterName(stats.playerUuid)
-                ?.takeIf { it.isNotBlank() } ?: "Unknown player"
+            val name = miniMessage.escapeTags(
+                voteRepository.getLatestVoterName(stats.playerUuid)
+                    ?.takeIf { it.isNotBlank() } ?: "Unknown player",
+            )
             lines.add(
                 lang.msg(
                     "votetop.entry",
