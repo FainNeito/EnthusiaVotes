@@ -19,7 +19,6 @@ The IDs and slugs below match the listings registered for Enthusia:
 | Minecraft-server-list.com | `https://minecraft-server-list.com/server/521793/vote/` | `MCSL` |
 | Minecraft-MP | `https://minecraft-mp.com/server/366134/vote/` | `Minecraft-MP.com` |
 | MCServer-List.com | `https://mcserver-list.com/vote/67` | `mcserver-list.com` |
-| Top Minecraft Servers | `https://topminecraftservers.org/vote/44909` | `TopMinecraftServers` |
 | MinecraftServers.me | `https://minecraftservers.me/server/enthusia.smp.42542/vote` | `MinecraftServers.me` |
 | BestMCServerList | `https://bestmcserverlist.net/server/enthusia-net/vote` | `BestMCServerList` |
 | CraftVote | `https://craftvote.com/server/enthusia-smp/vote` | `CraftVote` |
@@ -28,6 +27,8 @@ The IDs and slugs below match the listings registered for Enthusia:
 Link-only entries are intentionally excluded from the all-sites reward requirement because this plugin cannot reliably identify those incoming votes. The site directory `minecraftserverslist.co` is currently parked with an expired domain and has no working vote page, so it is not configured.
 
 ## Verification and release state
+
+- On December 9, 2026, Top Minecraft Servers listing 44909 returned HTTP 410, its vote link redirected to the homepage, and a directory search for `enthusia.net` returned no results. The broken link was removed from the production SMP configuration without a restart and from the bundled defaults in this change.
 
 - Listing pages and IDs were checked against public Enthusia pages or the owner-provided listing IDs on December 8, 2026.
 - Official setup guides confirm MCServer-List.com uses `mcserver-list.com` ([guide](https://mcserver-list.com/guides/how-to-set-up-votifier)), MinecraftServers.me uses `MinecraftServers.me` ([guide](https://minecraftservers.me/guides/votifier-setup)), BestMCServerList uses `BestMCServerList` ([guide](https://bestmcserverlist.net/guides/minecraft-vote-rewards-votingplugin)), and CraftVote uses `CraftVote` ([guide](https://craftvote.com/blog/votingplugin-setup)).
