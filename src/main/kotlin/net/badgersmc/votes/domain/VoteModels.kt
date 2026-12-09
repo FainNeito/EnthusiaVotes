@@ -12,6 +12,8 @@ data class VoteRecord(
     val goldAwarded: Int = 0,
 )
 
+data class MonthlyVoter(val playerName: String, val votes: Long)
+
 data class PlayerStats(
     val playerUuid: UUID,
     val totalVotes: Int = 0,

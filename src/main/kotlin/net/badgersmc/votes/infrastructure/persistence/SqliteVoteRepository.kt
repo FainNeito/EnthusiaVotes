@@ -1,6 +1,7 @@
 package net.badgersmc.votes.infrastructure.persistence
 
 import net.badgersmc.votes.application.VoteRepository
+import net.badgersmc.votes.domain.MonthlyVoter
 import net.badgersmc.votes.domain.PlayerStats
 import net.badgersmc.votes.domain.VotePartyState
 import net.badgersmc.votes.domain.VoteRecord
@@ -70,6 +71,24 @@ class SqliteVoteRepository(
             .orderBy(PlayerStatsTable.totalVotes, SortOrder.DESC)
             .limit(limit)
             .map { toPlayerStats(it) }
+    }
+
+    override fun getMonthlyVoters(start: Instant, end: Instant, limit: Int): List<MonthlyVoter> = transaction(db) {
+        val count = VoteTable.id.count()
+        val firstVote = VoteTable.timestamp.min()
+        val lastId = VoteTable.id.max()
+        VoteTable.select(VoteTable.playerUuid, count, firstVote, lastId)
+            .where { (VoteTable.timestamp greaterEq start.epochSecond) and (VoteTable.timestamp less end.epochSecond) }
+            .groupBy(VoteTable.playerUuid)
+            .orderBy(count to SortOrder.DESC, firstVote to SortOrder.ASC, VoteTable.playerUuid to SortOrder.ASC)
+            .limit(limit)
+            .toList()
+            .map { row ->
+                val name = VoteTable.select(VoteTable.playerName)
+                    .where { VoteTable.id eq requireNotNull(row[lastId]) }
+                    .single()[VoteTable.playerName]
+                MonthlyVoter(name, row[count])
+            }
     }
 
     override fun getTotalServerVotes(): Int = transaction(db) {

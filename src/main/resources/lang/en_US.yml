@@ -17,6 +17,9 @@ vote:
     site_entry_untracked: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Open Vote Page]</bold></#FFD36A></click> <#D2C8BC>(untracked)</#D2C8BC></shadow>"
 
 votetop:
+  month_header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Top Voters</bold></gradient> <#D2C8BC>· <month> UTC</#D2C8BC></shadow>"
+  month_empty: "<#D2C8BC>No votes recorded for this month.</#D2C8BC>"
+  month_entry: "<#FFC62E><rank>.</#FFC62E> <#FFF1D6><player></#FFF1D6> <#D2C8BC>· <votes> votes</#D2C8BC>"
   header: "<shadow:#000000:1><gold>▶</gold> <yellow>Top Voters</yellow></shadow>"
   entry: "<shadow:#000000:1> <gray><rank>.</gray> <white><uuid></white> <gray><votes> votes (streak: <streak>)</gray></shadow>"
 

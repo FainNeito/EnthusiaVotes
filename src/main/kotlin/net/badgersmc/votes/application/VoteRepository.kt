@@ -3,6 +3,8 @@ package net.badgersmc.votes.application
 import net.badgersmc.votes.domain.PlayerStats
 import net.badgersmc.votes.domain.VotePartyState
 import net.badgersmc.votes.domain.VoteRecord
+import java.time.Instant
+import net.badgersmc.votes.domain.MonthlyVoter
 import java.util.UUID
 
 interface VoteRepository {
@@ -11,6 +13,7 @@ interface VoteRepository {
     fun getStats(uuid: UUID): PlayerStats
     fun getTotalVotes(uuid: UUID): Int
     fun getTopVoters(limit: Int): List<PlayerStats>
+    fun getMonthlyVoters(start: Instant, end: Instant, limit: Int): List<MonthlyVoter>
     fun getTotalServerVotes(): Int
     fun getTodaysServices(uuid: UUID): Set<String>
     fun savePartyState(state: VotePartyState)

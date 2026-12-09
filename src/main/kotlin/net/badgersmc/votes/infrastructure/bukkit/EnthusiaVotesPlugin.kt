@@ -51,7 +51,7 @@ class EnthusiaVotesPlugin : JavaPlugin() {
 
         server.commandMap.register(
             "votetop",
-            VoteTopBukkitCommand(services.voteTopCommand, services.lang, this),
+            VoteTopBukkitCommand(services.voteTopCommand, this),
         )
 
         server.pluginManager.registerEvents(services.voteListener, this)
