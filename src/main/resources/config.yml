@@ -66,4 +66,4 @@ vote-sites:
 
 namemc:
   # One-time Raw Gold reward per profile and client IP. Set to 0 to disable.
-  raw-gold: 16
+  raw-gold: 2000

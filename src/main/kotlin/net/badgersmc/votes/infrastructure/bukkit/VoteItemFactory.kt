@@ -26,10 +26,20 @@ object VoteItemFactory {
 
     /** Gives RAW_GOLD to a player, dropping excess on the ground if inventory is full. */
     fun giveGold(player: Player, amount: Int) {
-        val item = rawGold(amount)
-        val leftover = player.inventory.addItem(item)
-        for (left in leftover.values) {
-            player.world.dropItemNaturally(player.location, left)
+        for (stackSize in goldStackSizes(amount)) {
+            val leftover = player.inventory.addItem(rawGold(stackSize))
+            for (left in leftover.values) {
+                player.world.dropItemNaturally(player.location, left)
+            }
+        }
+    }
+
+    internal fun goldStackSizes(amount: Int): Sequence<Int> = sequence {
+        var remaining = amount
+        while (remaining > 0) {
+            val stackSize = minOf(remaining, 64)
+            yield(stackSize)
+            remaining -= stackSize
         }
     }
 }

@@ -40,7 +40,7 @@ class NameMcRewardCommand(
 
         val playerId = sender.uniqueId
         val address = sender.address?.address
-        val gold = plugin.config.getInt("namemc.raw-gold", 16).coerceIn(0, 64)
+        val gold = plugin.config.getInt("namemc.raw-gold", 2000).coerceAtLeast(0)
         if (checks.putIfAbsent(playerId, true) != null) {
             sender.sendMessage(lang.msg("namemc.cooldown"))
             return true

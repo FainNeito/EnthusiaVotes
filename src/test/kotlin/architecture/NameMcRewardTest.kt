@@ -1,6 +1,7 @@
 package architecture
 
 import net.badgersmc.votes.application.NameMcReward
+import net.badgersmc.votes.infrastructure.bukkit.VoteItemFactory
 import net.badgersmc.votes.infrastructure.namemc.NameMcAddressKey
 import net.badgersmc.votes.infrastructure.persistence.LocalDatabaseFactory
 import net.badgersmc.votes.infrastructure.persistence.Migrations
@@ -22,6 +23,13 @@ import kotlin.test.assertTrue
 class NameMcRewardTest {
     @TempDir
     lateinit var storage: Path
+
+    @Test
+    fun `configured gold reward is split into full stacks and a remainder`() {
+        assertEquals(List(31) { 64 } + 16, VoteItemFactory.goldStackSizes(2000).toList())
+        assertEquals(listOf(10), VoteItemFactory.goldStackSizes(10).toList())
+        assertEquals(emptyList(), VoteItemFactory.goldStackSizes(0).toList())
+    }
 
     @Test
     fun `two simultaneous claims on one address reserve exactly one payout`() {
