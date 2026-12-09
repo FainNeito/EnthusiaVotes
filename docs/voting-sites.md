@@ -34,3 +34,9 @@ Link-only entries are intentionally excluded from the all-sites reward requireme
 - The production vote database confirmed `minecraft-serverlist-com` for Minecraft-ServerList.com and lowercase `minecraft-servers.gg` for listing 7920. Preserve that listing and keep its service mapping explicit. Delivery for the newer listing 8228 is unverified.
 - The snapshot contained no Minecraft.Buzz votes. Verify delivery in the site dashboard and the production vote records before treating the reward report as resolved.
 - The production config and locale were saved in Bloom without a restart. Verification in the running game remains pending.
+# NameMC supporter reward
+
+Players like [Enthusia on NameMC](https://namemc.com/server/enthusia.net) with their linked Java profile and run `/namemc claim`. EnthusiaVotes checks the UUID from their server session, stores a permanent eligibility record, and exposes it through PlaceholderAPI. EnthusiaTags uses that record for the Trailmark advancement and handles the cosmetic claim. This does not add a vote, gold, a streak, or party progress. Existing likes qualify. A Bedrock-only profile without a matching Java UUID cannot be verified through this flow.
+
+Both plugin changes and PlaceholderAPI are needed for the full flow. On existing servers, merge the Trailmark tag and reward entries into the active Tags catalog, and merge the `namemc` locale block if the Votes locale has a server override. Verify a liked and an unliked Java profile and a repeated claim before releasing this to players.
+

@@ -45,3 +45,6 @@
 
 ### REQ-014 — Vote broadcast lifetime total
 **Event-driven.** WHEN a vote is recorded, THE SYSTEM SHALL broadcast one Enthusia-themed message containing the voter, voting service, updated server-wide lifetime vote total, and the player's current streak; WHEN a mining multiplier is active, THE MESSAGE SHALL include its multiplier and duration. The server total includes votes cast by all players and includes the newly recorded vote.
+
+### REQ-015 — NameMC supporter reward
+WHEN a player runs `/namemc claim` THE SYSTEM SHALL verify the NameMC like for the player's authenticated in-game UUID off the server thread and persist eligibility once. Verification SHALL leave vote totals, streaks, parties, and gold unchanged. IF verification fails or NameMC is unavailable THE SYSTEM SHALL leave eligibility unchanged and allow a retry. EnthusiaTags consumes `%enthusiavotes_namemc_verified%` for its Trailmark advancement.

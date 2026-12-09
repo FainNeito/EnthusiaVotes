@@ -17,6 +17,14 @@ class SqliteVoteRepository(
 
     private val db get() = databaseFactory.database
 
+    override fun hasNameMcReward(uuid: UUID): Boolean = transaction(db) {
+        !NameMcRewardTable.selectAll().where { NameMcRewardTable.playerUuid eq uuid.toString() }.empty()
+    }
+
+    override fun recordNameMcReward(uuid: UUID): Boolean = transaction(db) {
+        NameMcRewardTable.insertIgnore { it[playerUuid] = uuid.toString() }.insertedCount == 1
+    }
+
     override fun saveVote(record: VoteRecord) {
         transaction(db) {
             SchemaUtils.create(VoteTable, PlayerStatsTable, OfflineVoteTable)

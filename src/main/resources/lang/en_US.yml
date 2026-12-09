@@ -16,6 +16,14 @@ vote:
     site_entry_unvoted: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Vote]</bold></#FFD36A></click></shadow>"
     site_entry_untracked: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Open Vote Page]</bold></#FFD36A></click> <#D2C8BC>(untracked)</#D2C8BC></shadow>"
 
+namemc:
+  vote_link: "<shadow:#000000:1><click:run_command:'/namemc'><#FFD36A>[NameMC Supporter Reward]</#FFD36A></click></shadow>"
+  help: "<shadow:#000000:1><#FF7A00><bold>NameMC</bold></#FF7A00> <#FFF1D6>Like Enthusia with your linked Java profile, then run <click:run_command:'/namemc claim'><#FFD36A>/namemc claim</#FFD36A></click>. <click:open_url:'https://namemc.com/server/enthusia.net'><#FFD36A>[Open NameMC]</#FFD36A></click></#FFF1D6></shadow>"
+  cooldown: "<#D2C8BC>Wait 15 seconds between NameMC checks.</#D2C8BC>"
+  unlocked: "<shadow:#000000:1><#FF7A00><bold>NameMC</bold></#FF7A00> <#FFF1D6>Like verified! Claim the Trailmark tag in Enthusia Advancements.</#FFF1D6></shadow>"
+  already_unlocked: "<#FFF1D6>Your NameMC like is already verified. Trailmark is available through Enthusia Advancements.</#FFF1D6>"
+  unavailable: "<#D2C8BC>Could not check your NameMC reward right now. Try again shortly.</#D2C8BC>"
+
 votetop:
   month_header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Top Voters</bold></gradient> <#D2C8BC>· <month> UTC</#D2C8BC></shadow>"
   month_empty: "<#D2C8BC>No votes recorded for this month.</#D2C8BC>"

@@ -23,6 +23,7 @@ class EnthusiaVotesExpansion(
         val stats: PlayerStats by lazy { voteRepository.getStats(player.uniqueId) }
 
         return when (params.lowercase()) {
+            "namemc_verified" -> if (voteRepository.hasNameMcReward(player.uniqueId)) "1" else "0"
             "total" -> stats.totalVotes.toString()
             "streak" -> stats.currentStreak.toString()
             "best_streak" -> stats.bestStreak.toString()

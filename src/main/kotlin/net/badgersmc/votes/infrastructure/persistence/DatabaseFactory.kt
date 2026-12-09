@@ -97,13 +97,18 @@ object VotePartyTable : Table("vote_party") {
     val startedAt = long("started_at").nullable()
 }
 
+object NameMcRewardTable : Table("namemc_rewards") {
+    val playerUuid = varchar("player_uuid", 36)
+    override val primaryKey = PrimaryKey(playerUuid)
+}
+
 object Migrations {
     fun run(database: Database) {
         transaction(database) {
             // Use create (IF NOT EXISTS) instead of createMissingTablesAndColumns —
             // SQLite doesn't support ALTER TABLE MODIFY COLUMN, so schema migration
             // must be done manually (or delete votes.db for a clean slate).
-            SchemaUtils.create(VoteTable, PlayerStatsTable, OfflineVoteTable, VotePartyTable)
+            SchemaUtils.create(VoteTable, PlayerStatsTable, OfflineVoteTable, VotePartyTable, NameMcRewardTable)
 
             // Manual column additions for upgrades (SQLite doesn't support MODIFY COLUMN).
             // Only add if the column doesn't already exist — don't silently swallow errors.

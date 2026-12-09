@@ -8,6 +8,8 @@ import net.badgersmc.votes.domain.MonthlyVoter
 import java.util.UUID
 
 interface VoteRepository {
+    fun hasNameMcReward(uuid: UUID): Boolean
+    fun recordNameMcReward(uuid: UUID): Boolean
     fun saveVote(record: VoteRecord)
     fun activateMultiplier(uuid: UUID): PlayerStats
     fun getStats(uuid: UUID): PlayerStats
