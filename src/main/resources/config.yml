@@ -63,3 +63,7 @@ vote-sites:
   - name: "MineList.net"
     url: "https://minelist.net/vote/5462"
     service-name: ""
+
+namemc:
+  # One-time Raw Gold reward per profile and client IP. Set to 0 to disable.
+  raw-gold: 16

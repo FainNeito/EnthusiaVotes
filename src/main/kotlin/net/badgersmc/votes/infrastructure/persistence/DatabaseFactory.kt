@@ -102,13 +102,29 @@ object NameMcRewardTable : Table("namemc_rewards") {
     override val primaryKey = PrimaryKey(playerUuid)
 }
 
+object NameMcGoldTable : Table("namemc_gold") {
+    val playerUuid = varchar("player_uuid", 36)
+    val addressKey = varchar("address_key", 64).uniqueIndex()
+    val pendingGold = integer("pending_gold")
+    override val primaryKey = PrimaryKey(playerUuid)
+}
+
+object NameMcAddressSecretTable : Table("namemc_address_secret") {
+    val id = integer("id")
+    val secret = varchar("secret", 64)
+    override val primaryKey = PrimaryKey(id)
+}
+
 object Migrations {
     fun run(database: Database) {
         transaction(database) {
             // Use create (IF NOT EXISTS) instead of createMissingTablesAndColumns —
             // SQLite doesn't support ALTER TABLE MODIFY COLUMN, so schema migration
             // must be done manually (or delete votes.db for a clean slate).
-            SchemaUtils.create(VoteTable, PlayerStatsTable, OfflineVoteTable, VotePartyTable, NameMcRewardTable)
+            SchemaUtils.create(
+                VoteTable, PlayerStatsTable, OfflineVoteTable, VotePartyTable,
+                NameMcRewardTable, NameMcGoldTable, NameMcAddressSecretTable,
+            )
 
             // Manual column additions for upgrades (SQLite doesn't support MODIFY COLUMN).
             // Only add if the column doesn't already exist — don't silently swallow errors.

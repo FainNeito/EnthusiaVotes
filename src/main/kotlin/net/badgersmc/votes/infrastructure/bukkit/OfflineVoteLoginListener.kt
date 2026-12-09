@@ -18,6 +18,8 @@ class OfflineVoteLoginListener(
         val player = event.player
         val uuid = player.uniqueId
 
+        deliverNameMcGold(player, voteRepository, lang)
+
         val pendingGold = voteRepository.getPendingOfflineGold(uuid) ?: return
 
         goldDelivery.deliver(uuid, pendingGold)

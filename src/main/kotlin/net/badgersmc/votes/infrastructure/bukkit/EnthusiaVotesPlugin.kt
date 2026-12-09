@@ -55,7 +55,13 @@ class EnthusiaVotesPlugin : JavaPlugin() {
         )
 
         server.pluginManager.registerEvents(services.voteListener, this)
-        server.commandMap.register("enthusiavotes", NameMcRewardCommand(services.nameMcReward, this, services.lang))
+        server.commandMap.register(
+            "enthusiavotes",
+            NameMcRewardCommand(
+                services.nameMcReward, services.voteRepository, services.nameMcAddressKey,
+                this, services.lang,
+            ),
+        )
         server.pluginManager.registerEvents(services.miningListener, this)
         server.pluginManager.registerEvents(services.offlineVoteLoginListener, this)
 

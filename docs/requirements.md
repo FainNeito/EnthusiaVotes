@@ -47,4 +47,7 @@
 **Event-driven.** WHEN a vote is recorded, THE SYSTEM SHALL broadcast one Enthusia-themed message containing the voter, voting service, updated server-wide lifetime vote total, and the player's current streak; WHEN a mining multiplier is active, THE MESSAGE SHALL include its multiplier and duration. The server total includes votes cast by all players and includes the newly recorded vote.
 
 ### REQ-015 — NameMC supporter reward
-WHEN a player runs `/namemc claim` THE SYSTEM SHALL verify the NameMC like for the player's authenticated in-game UUID off the server thread and persist eligibility once. Verification SHALL leave vote totals, streaks, parties, and gold unchanged. IF verification fails or NameMC is unavailable THE SYSTEM SHALL leave eligibility unchanged and allow a retry. EnthusiaTags consumes `%enthusiavotes_namemc_verified%` for its Trailmark advancement.
+WHEN a player runs `/namemc claim` THE SYSTEM SHALL verify the NameMC like for the player's authenticated in-game UUID off the server thread and persist eligibility once. IF verification fails or NameMC is unavailable THE SYSTEM SHALL leave eligibility unchanged and allow a retry. EnthusiaTags consumes `%enthusiavotes_namemc_verified%` for its Trailmark advancement.
+
+### REQ-016 — NameMC Raw Gold
+WHEN a verified player claims the NameMC reward THE SYSTEM SHALL reserve a configurable Raw Gold payout once per client IP and once per player UUID. IF a payout cannot be reserved THE SYSTEM SHALL preserve eligibility for the Trailmark tag. NameMC claims SHALL leave vote totals, streaks, and party progress unchanged.

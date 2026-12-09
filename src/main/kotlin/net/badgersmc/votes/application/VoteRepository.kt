@@ -10,6 +10,8 @@ import java.util.UUID
 interface VoteRepository {
     fun hasNameMcReward(uuid: UUID): Boolean
     fun recordNameMcReward(uuid: UUID): Boolean
+    fun queueNameMcGold(uuid: UUID, addressKey: String, amount: Int): Boolean
+    fun takeNameMcGold(uuid: UUID): Int
     fun saveVote(record: VoteRecord)
     fun activateMultiplier(uuid: UUID): PlayerStats
     fun getStats(uuid: UUID): PlayerStats

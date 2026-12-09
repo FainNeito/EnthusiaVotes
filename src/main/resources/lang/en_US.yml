@@ -23,6 +23,9 @@ namemc:
   unlocked: "<shadow:#000000:1><#FF7A00><bold>NameMC</bold></#FF7A00> <#FFF1D6>Like verified! Claim the Trailmark tag in Enthusia Advancements.</#FFF1D6></shadow>"
   already_unlocked: "<#FFF1D6>Your NameMC like is already verified. Trailmark is available through Enthusia Advancements.</#FFF1D6>"
   unavailable: "<#D2C8BC>Could not check your NameMC reward right now. Try again shortly.</#D2C8BC>"
+  gold_received: "<#FFB14D>NameMC reward </#FFB14D><#FFF1D6>+<amount> Raw Gold.</#FFF1D6>"
+  gold_already_claimed: "<#D2C8BC>The NameMC Raw Gold reward has already been claimed by this profile or IP address.</#D2C8BC>"
+  gold_unavailable: "<#D2C8BC>Could not check your NameMC Raw Gold reward. Try /namemc claim again shortly.</#D2C8BC>"
 
 votetop:
   month_header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Top Voters</bold></gradient> <#D2C8BC>· <month> UTC</#D2C8BC></shadow>"
