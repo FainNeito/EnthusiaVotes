@@ -11,20 +11,20 @@ vote:
     best: "<shadow:#000000:1> <gray>Best Streak:</gray> <white><best></white></shadow>"
     multiplier: "<shadow:#000000:1> <gray>Mining Multiplier:</gray> <white><multiplier>x</white></shadow>"
     empty_separator: "<shadow:#000000:1></shadow>"
-    site_header: "<shadow:#000000:1><gold>▶</gold> <yellow>Vote Sites</yellow></shadow>"
-    site_entry_voted: "<shadow:#000000:1> <green>[✓]</green> <gray><name></gray>  <dark_gray>[Already Voted]</dark_gray></shadow>"
-    site_entry_unvoted: "<shadow:#000000:1> <#AAAAAA>[✗]</#AAAAAA> <gray><name></gray>  <click:open_url:'<url>'><green><bold>[Click Here]</bold></green></click></shadow>"
-    site_entry_untracked: "<shadow:#000000:1> <#AAAAAA>[↗]</#AAAAAA> <gray><name></gray>  <click:open_url:'<url>'><green><bold>[Open Vote Page]</bold></green></click></shadow>"
+    site_header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Vote Sites</bold></gradient></shadow>"
+    site_entry_voted: "<shadow:#000000:1><#FFC62E>[✓]</#FFC62E> <#FFF1D6><name></#FFF1D6> <#D2C8BC>[Already voted]</#D2C8BC></shadow>"
+    site_entry_unvoted: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Vote]</bold></#FFD36A></click></shadow>"
+    site_entry_untracked: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Open Vote Page]</bold></#FFD36A></click> <#D2C8BC>(untracked)</#D2C8BC></shadow>"
 
 votetop:
   header: "<shadow:#000000:1><gold>▶</gold> <yellow>Top Voters</yellow></shadow>"
   entry: "<shadow:#000000:1> <gray><rank>.</gray> <white><uuid></white> <gray><votes> votes (streak: <streak>)</gray></shadow>"
 
 votesites:
-  header: "<shadow:#000000:1><gold>▶</gold> <yellow>Vote for us!</yellow></shadow>"
-  site_entry_voted: "<shadow:#000000:1> <green>[✓]</green> <gray><name></gray>  <dark_gray>[Already Voted]</dark_gray></shadow>"
-  site_entry_unvoted: "<shadow:#000000:1> <#AAAAAA>[✗]</#AAAAAA> <gray><name></gray>  <click:open_url:'<url>'><green><bold>[Click Here]</bold></green></click></shadow>"
-  site_entry_untracked: "<shadow:#000000:1> <#AAAAAA>[↗]</#AAAAAA> <gray><name></gray>  <click:open_url:'<url>'><green><bold>[Open Vote Page]</bold></green></click></shadow>"
+  header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Vote Sites</bold></gradient></shadow>"
+  site_entry_voted: "<shadow:#000000:1><#FFC62E>[✓]</#FFC62E> <#FFF1D6><name></#FFF1D6> <#D2C8BC>[Already voted]</#D2C8BC></shadow>"
+  site_entry_unvoted: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Vote]</bold></#FFD36A></click></shadow>"
+  site_entry_untracked: "<shadow:#000000:1><#FF7A00>›</#FF7A00> <#FFF1D6><name></#FFF1D6> <click:open_url:'<url>'><#FFD36A><bold>[Open Vote Page]</bold></#FFD36A></click> <#D2C8BC>(untracked)</#D2C8BC></shadow>"
 
 admin:
   header: "<shadow:#000000:1><gold>=== EnthusiaVotes Admin ===</gold></shadow>"

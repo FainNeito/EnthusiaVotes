@@ -27,9 +27,21 @@ all-sites-bonus-multiplier: 0.5
 
 # The all-sites bonus checks only entries with a known Votifier service name.
 vote-sites:
+  - name: "Minecraft-servers.gg"
+    url: "https://minecraft-servers.gg/server/7920-play-enthusia-info/vote"
+    service-name: "minecraft-servers.gg"
+  - name: "Minecraft.buzz"
+    url: "https://minecraft.buzz/vote/enthusia"
+    service-name: "Minecraft.Buzz"
+  - name: "Minecraft-ServerList.com"
+    url: "https://minecraft-serverlist.com/server/5770/vote"
+    service-name: "minecraft-serverlist-com"
   - name: "MinecraftServers.org"
     url: "https://minecraftservers.org/vote/690289"
     service-name: "MinecraftServers.org"
+  - name: "Minecraft-server-list.com"
+    url: "https://minecraft-server-list.com/server/521793/vote/"
+    service-name: "MCSL"
   - name: "Minecraft-MP"
     url: "https://minecraft-mp.com/server/366134/vote/"
     service-name: "Minecraft-MP.com"
@@ -48,11 +60,6 @@ vote-sites:
   - name: "CraftVote"
     url: "https://craftvote.com/server/enthusia-smp/vote"
     service-name: "CraftVote"
-  - name: "Minecraft-Servers.gg"
-    url: "https://minecraft-servers.gg/server/8228-enthusia-net/vote"
-    # This site uses its own MCL-Votifier integration, not a NuVotifier service name.
-    service-name: ""
   - name: "MineList.net"
     url: "https://minelist.net/vote/5462"
-    # Keep link-only until the exact NuVotifier service name is confirmed for minelist.net.
     service-name: ""

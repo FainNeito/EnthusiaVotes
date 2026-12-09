@@ -16,6 +16,7 @@ object VoteSitePresets {
         "bestmcserverlist.net" to "BestMCServerList",
         "minecraft-server.net" to "Minecraft-Server.net",
         "minecraft-server-list.com" to "MCSL",
+        "minecraft-serverlist.com" to "minecraft-serverlist-com",
         "minecraft.buzz" to "Minecraft.Buzz",
         "minecraftservers.blog" to "minecraftservers.blog",
         "minecraft-menu.net" to "Minecraft Menu",
