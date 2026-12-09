@@ -3,6 +3,11 @@
 prefix: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E>[Votes]</gradient></shadow> "
 
 vote:
+  broadcasts_link: "<click:run_command:'/vote broadcasts'><#FFD36A>[Toggle vote broadcasts]</#FFD36A></click>"
+  broadcasts_usage: "<#FFD36A>Usage: /vote broadcasts [on|off]</#FFD36A>"
+  broadcasts_on: "<#FFD36A>Vote broadcasts enabled.</#FFD36A>"
+  broadcasts_off: "<#FFD36A>Vote broadcasts muted. Run /vote broadcasts on to turn them back on.</#FFD36A>"
+  broadcasts_unavailable: "<#D2C8BC>Could not save your vote broadcast preference. Try again shortly.</#D2C8BC>"
   reminder: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>[Broadcast]</bold></gradient> <#FFF1D6>Vote for Enthusia! Lifetime votes: <#FFC62E><total></#FFC62E></#FFF1D6> <click:run_command:'/votesites'><#FFD36A><bold>[Vote Sites]</bold></#FFD36A></click></shadow>"
   stats:
     header: "<shadow:#000000:1><gold>▶</gold> <yellow>Your Vote Stats, <player></yellow></shadow>"
@@ -36,8 +41,8 @@ votetop:
   month_header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Top Voters</bold></gradient> <#D2C8BC>· <month> UTC</#D2C8BC></shadow>"
   month_empty: "<#D2C8BC>No votes recorded for this month.</#D2C8BC>"
   month_entry: "<#FFC62E><rank>.</#FFC62E> <#FFF1D6><player></#FFF1D6> <#D2C8BC>· <votes> votes</#D2C8BC>"
-  header: "<shadow:#000000:1><gold>▶</gold> <yellow>Top Voters</yellow></shadow>"
-  entry: "<shadow:#000000:1> <gray><rank>.</gray> <white><uuid></white> <gray><votes> votes (streak: <streak>)</gray></shadow>"
+  header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Top Voters</bold></gradient> <#D2C8BC>· Lifetime</#D2C8BC></shadow>"
+  entry: "<shadow:#000000:1><#FFC62E><rank>.</#FFC62E> <#FFF1D6><player></#FFF1D6> <#D2C8BC>· <votes> votes · Streak <streak></#D2C8BC></shadow>"
 
 votesites:
   header: "<shadow:#000000:1><gradient:#FF5A00:#FFC62E><bold>Enthusia Vote Sites</bold></gradient></shadow>"

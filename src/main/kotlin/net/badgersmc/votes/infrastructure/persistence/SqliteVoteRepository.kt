@@ -135,6 +135,28 @@ class SqliteVoteRepository(
             }
     }
 
+    override fun getLatestVoterName(uuid: UUID): String? = transaction(db) {
+        VoteTable.select(VoteTable.playerName)
+            .where { VoteTable.playerUuid eq uuid.toString() }
+            .orderBy(VoteTable.id, SortOrder.DESC)
+            .limit(1)
+            .singleOrNull()?.get(VoteTable.playerName)
+    }
+
+    override fun getMutedVoteBroadcasts(): Set<UUID> = transaction(db) {
+        MutedVoteBroadcastTable.selectAll().map { UUID.fromString(it[MutedVoteBroadcastTable.playerUuid]) }.toSet()
+    }
+
+    override fun setVoteBroadcasts(uuid: UUID, enabled: Boolean) {
+        transaction(db) {
+            if (enabled) {
+                MutedVoteBroadcastTable.deleteWhere { playerUuid eq uuid.toString() }
+            } else {
+                MutedVoteBroadcastTable.insertIgnore { it[playerUuid] = uuid.toString() }
+            }
+        }
+    }
+
     override fun getTotalServerVotes(): Int = transaction(db) {
         VoteTable.selectAll().count().toInt()
     }

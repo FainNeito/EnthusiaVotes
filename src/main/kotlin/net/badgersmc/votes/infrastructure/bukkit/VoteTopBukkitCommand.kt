@@ -1,6 +1,7 @@
 package net.badgersmc.votes.infrastructure.bukkit
 
 import net.badgersmc.votes.application.VoteTopCommand
+import net.badgersmc.votes.application.VoteBroadcaster
 import net.kyori.adventure.text.Component
 import org.bukkit.command.Command
 import org.bukkit.command.CommandSender
@@ -9,9 +10,17 @@ import org.bukkit.plugin.java.JavaPlugin
 class VoteTopBukkitCommand(
     private val voteTopCommand: VoteTopCommand,
     private val plugin: JavaPlugin,
+    private val broadcaster: VoteBroadcaster,
 ) : Command("votetop") {
     init {
         permission = "enthusiavotes.vote"
+    }
+
+    override fun tabComplete(sender: CommandSender, alias: String, args: Array<out String>): List<String> {
+        if (args.size != 1 || !testPermissionSilent(sender)) return emptyList()
+        val options = mutableListOf("lifetime", "month", "lastmonth")
+        if (sender.hasPermission("enthusiavotes.admin")) options.add("announce")
+        return options.filter { it.startsWith(args[0], ignoreCase = true) }
     }
 
     override fun execute(sender: CommandSender, label: String, args: Array<out String>): Boolean {
@@ -22,7 +31,7 @@ class VoteTopBukkitCommand(
             return true
         }
         if (mode !in setOf("lifetime", "month", "lastmonth", "announce")) {
-            sender.sendMessage(Component.text("Usage: /votetop [month|lastmonth]"))
+            sender.sendMessage(Component.text("Usage: /votetop [lifetime|month|lastmonth]"))
             return true
         }
 
@@ -35,7 +44,7 @@ class VoteTopBukkitCommand(
                 else -> voteTopCommand.execute()
             }
             scheduler.runTask(plugin, Runnable {
-                if (mode == "announce") plugin.server.broadcast(message)
+                if (mode == "announce") broadcaster.broadcastVote(message)
                 else sender.sendMessage(message)
             })
         })

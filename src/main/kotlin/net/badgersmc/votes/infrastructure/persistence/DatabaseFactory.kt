@@ -115,6 +115,11 @@ object NameMcAddressSecretTable : Table("namemc_address_secret") {
     override val primaryKey = PrimaryKey(id)
 }
 
+object MutedVoteBroadcastTable : Table("muted_vote_broadcasts") {
+    val playerUuid = varchar("player_uuid", 36)
+    override val primaryKey = PrimaryKey(playerUuid)
+}
+
 object Migrations {
     fun run(database: Database) {
         transaction(database) {
@@ -124,6 +129,7 @@ object Migrations {
             SchemaUtils.create(
                 VoteTable, PlayerStatsTable, OfflineVoteTable, VotePartyTable,
                 NameMcRewardTable, NameMcGoldTable, NameMcAddressSecretTable,
+                MutedVoteBroadcastTable,
             )
 
             // Manual column additions for upgrades (SQLite doesn't support MODIFY COLUMN).

@@ -79,3 +79,7 @@ EnthusiaVotes installs its PlaceholderAPI expansion immediately if PlaceholderAP
 NameMC uses the existing saved verification and one-time gold reservation. The EnthusiaCurrency Vault provider credits the player's virtual balance. A definite bank rejection restores the pending amount, while an uncertain outcome is logged for reconciliation to prevent double credit. Ordinary vote payouts keep their existing delivery.
 
 The regression suite covers shared-address claims, a rejected bank payment followed by a successful retry, and preventing duplicate credit after an uncertain response. Production rollout and live redemption verification are pending.
+
+## Vote leaderboard and broadcast preference
+
+`/votetop` uses names from existing vote history. Legacy locale overrides using `<uuid>` receive the name as well. `/vote broadcasts` toggles public voting chat for the player, and `on` and `off` set it explicitly. The database adds a table of opted-out UUIDs. There is no extra database read for broadcast recipients. On the existing SMP deployment, merge `vote.broadcasts_*` and the themed `votetop` lifetime entries into the host locale override when installing the build. No new root command is needed in CommandWhitelist. Verify normal-player command access, delivery to an opted-in player, and suppression for an opted-out player in-game.

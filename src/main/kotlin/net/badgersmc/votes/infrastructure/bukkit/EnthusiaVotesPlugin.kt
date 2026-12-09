@@ -39,7 +39,7 @@ class EnthusiaVotesPlugin : JavaPlugin() {
 
         server.commandMap.register(
             "vote",
-            VoteBukkitCommand(services.voteCommand, services.bedrockVoteForm, services.lang),
+            VoteBukkitCommand(services.voteCommand, services.bedrockVoteForm, services.lang, services.voteBroadcaster),
         )
 
         server.commandMap.register(
@@ -54,7 +54,7 @@ class EnthusiaVotesPlugin : JavaPlugin() {
 
         server.commandMap.register(
             "votetop",
-            VoteTopBukkitCommand(services.voteTopCommand, this),
+            VoteTopBukkitCommand(services.voteTopCommand, this, services.voteBroadcaster),
         )
 
         server.pluginManager.registerEvents(services.voteListener, this)
@@ -62,7 +62,7 @@ class EnthusiaVotesPlugin : JavaPlugin() {
             "enthusiavotes",
             NameMcRewardCommand(
                 services.nameMcReward, services.voteRepository, services.nameMcAddressKey,
-                this, services.lang,
+                this, services.lang, services.voteBroadcaster,
             ),
         )
         server.pluginManager.registerEvents(services.miningListener, this)

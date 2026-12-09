@@ -18,6 +18,9 @@ interface VoteRepository {
     fun getStats(uuid: UUID): PlayerStats
     fun getTotalVotes(uuid: UUID): Int
     fun getTopVoters(limit: Int): List<PlayerStats>
+    fun getLatestVoterName(uuid: UUID): String?
+    fun getMutedVoteBroadcasts(): Set<UUID>
+    fun setVoteBroadcasts(uuid: UUID, enabled: Boolean)
     fun getMonthlyVoters(start: Instant, end: Instant, limit: Int): List<MonthlyVoter>
     fun getTotalServerVotes(): Int
     fun getTodaysServices(uuid: UUID): Set<String>

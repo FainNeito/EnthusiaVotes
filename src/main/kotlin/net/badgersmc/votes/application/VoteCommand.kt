@@ -41,6 +41,7 @@ class VoteCommand(
         }
 
         lines.add(lang.msg("namemc.vote_link"))
+        lines.add(lang.msg("vote.broadcasts_link"))
         return Component.join(JoinConfiguration.separator(Component.newline()), lines)
     }
 }

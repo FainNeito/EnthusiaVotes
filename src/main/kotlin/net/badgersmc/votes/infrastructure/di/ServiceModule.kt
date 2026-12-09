@@ -151,7 +151,7 @@ class ServiceModule(
     }
 
     val voteReminder: VoteReminder by lazy {
-        VoteReminder(voteRepository, lang, plugin)
+        VoteReminder(voteRepository, lang, voteBroadcaster)
     }
 
     val scheduler: VoteScheduler by lazy {
@@ -162,8 +162,8 @@ class ServiceModule(
         RewardService(voteRepository, votePartyService, lang)
     }
 
-    val voteBroadcaster: VoteBroadcaster by lazy {
-        BukkitVoteBroadcaster()
+    val voteBroadcaster: BukkitVoteBroadcaster by lazy {
+        BukkitVoteBroadcaster(voteRepository)
     }
 
     val goldDelivery: GoldDelivery by lazy {
@@ -194,7 +194,7 @@ class ServiceModule(
     }
 
     val offlineVoteLoginListener: OfflineVoteLoginListener by lazy {
-        OfflineVoteLoginListener(voteRepository, goldDelivery, lang)
+        OfflineVoteLoginListener(voteRepository, goldDelivery, lang, voteBroadcaster)
     }
 
     val placeholderExpansion: EnthusiaVotesExpansion by lazy {

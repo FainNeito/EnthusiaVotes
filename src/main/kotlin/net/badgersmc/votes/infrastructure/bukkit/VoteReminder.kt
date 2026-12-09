@@ -2,6 +2,7 @@ package net.badgersmc.votes.infrastructure.bukkit
 
 import net.badgersmc.nexus.i18n.LangService
 import net.badgersmc.votes.application.VoteRepository
+import net.badgersmc.votes.application.VoteBroadcaster
 
 /**
  * Repeating broadcast reminding players to vote.
@@ -10,15 +11,13 @@ import net.badgersmc.votes.application.VoteRepository
 class VoteReminder(
     private val voteRepository: VoteRepository,
     private val lang: LangService,
-    private val plugin: EnthusiaVotesPlugin,
+    private val broadcaster: VoteBroadcaster,
 ) : Runnable {
 
     var taskId: Int = -1
 
     override fun run() {
         val total = voteRepository.getTotalServerVotes()
-        plugin.server.onlinePlayers.forEach { player ->
-            player.sendMessage(lang.msg("vote.reminder", "total" to total.toString()))
-        }
+        broadcaster.broadcastVote(lang.msg("vote.reminder", "total" to total.toString()))
     }
 }

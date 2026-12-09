@@ -5,6 +5,7 @@ import net.badgersmc.nexus.i18n.LangService
 import net.badgersmc.votes.application.NameMcGoldPayout
 import net.badgersmc.votes.application.NameMcReward
 import net.badgersmc.votes.application.VoteRepository
+import net.badgersmc.votes.application.VoteBroadcaster
 import net.badgersmc.votes.infrastructure.namemc.NameMcAddressKey
 import net.milkbowl.vault.economy.Economy
 import net.milkbowl.vault.economy.EconomyResponse
@@ -22,6 +23,7 @@ class NameMcRewardCommand(
     private val addressKey: NameMcAddressKey,
     private val plugin: JavaPlugin,
     private val lang: LangService,
+    private val broadcaster: VoteBroadcaster,
 ) : Command("namemc") {
     private val checks = CacheBuilder.newBuilder().expireAfterWrite(15, TimeUnit.SECONDS)
         .maximumSize(10_000).build<UUID, Boolean>().asMap()
@@ -79,7 +81,7 @@ class NameMcRewardCommand(
             scheduler.runTask(plugin, Runnable {
                 val player = plugin.server.getPlayer(playerId) ?: return@Runnable
                 player.sendMessage(lang.msg(key))
-                if (!deliverNameMcGold(player, repository, lang, result == NameMcReward.Result.UNLOCKED)
+                if (!deliverNameMcGold(player, repository, lang, broadcaster, result == NameMcReward.Result.UNLOCKED)
                     && goldMessage != null) {
                     player.sendMessage(lang.msg(goldMessage))
                 }
@@ -93,6 +95,7 @@ internal fun deliverNameMcGold(
     player: Player,
     repository: VoteRepository,
     lang: LangService,
+    broadcaster: VoteBroadcaster,
     newlyVerified: Boolean = false,
 ): Boolean {
     val payout = try {
@@ -106,10 +109,10 @@ internal fun deliverNameMcGold(
         val amount = payout.amount.toString()
         player.sendMessage(lang.msg("namemc.gold_received", "amount" to amount))
         val announcement = if (newlyVerified) "namemc.announce_claim" else "namemc.announce_gold"
-        player.server.broadcast(lang.msg(announcement, "player" to player.name, "amount" to amount))
+        broadcaster.broadcastVote(lang.msg(announcement, "player" to player.name, "amount" to amount))
     } else {
         if (newlyVerified) {
-            player.server.broadcast(lang.msg("namemc.announce_trailmark", "player" to player.name))
+            broadcaster.broadcastVote(lang.msg("namemc.announce_trailmark", "player" to player.name))
         }
         if (payout == NameMcGoldPayout.Result.Pending) player.sendMessage(lang.msg("namemc.gold_pending"))
     }

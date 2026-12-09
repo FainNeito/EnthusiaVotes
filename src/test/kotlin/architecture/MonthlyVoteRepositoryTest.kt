@@ -10,10 +10,39 @@ import java.nio.file.Path
 import java.time.Instant
 import java.util.UUID
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class MonthlyVoteRepositoryTest {
     @TempDir
     lateinit var storage: Path
+
+    @Test
+    fun `latest recorded player name works for historical votes`() {
+        val factory = LocalDatabaseFactory(storage.toFile(), "votes.db")
+        Migrations.run(factory.database)
+        val repo = SqliteVoteRepository(factory)
+        val player = UUID.randomUUID()
+        assertNull(repo.getLatestVoterName(player))
+        repo.saveVote(VoteRecord(playerUuid = player, playerName = "OldName", serviceName = "site"))
+        repo.saveVote(VoteRecord(playerUuid = player, playerName = ".NewName", serviceName = "site"))
+        assertEquals(".NewName", repo.getLatestVoterName(player))
+        assertEquals(2, repo.getTopVoters(10).single().totalVotes)
+    }
+
+    @Test
+    fun `vote broadcasts default on and opt outs persist by UUID`() {
+        val factory = LocalDatabaseFactory(storage.toFile(), "votes.db")
+        Migrations.run(factory.database)
+        val repo = SqliteVoteRepository(factory)
+        val player = UUID.randomUUID()
+        assertEquals(emptySet<UUID>(), repo.getMutedVoteBroadcasts())
+        repo.setVoteBroadcasts(player, enabled = false)
+        repo.setVoteBroadcasts(player, enabled = false)
+        val reopened = SqliteVoteRepository(LocalDatabaseFactory(storage.toFile(), "votes.db"))
+        assertEquals(setOf(player), reopened.getMutedVoteBroadcasts())
+        reopened.setVoteBroadcasts(player, enabled = true)
+        assertEquals(emptySet<UUID>(), repo.getMutedVoteBroadcasts())
+    }
 
     @Test
     fun `month uses UTC boundaries and combines renamed voters by UUID`() {
