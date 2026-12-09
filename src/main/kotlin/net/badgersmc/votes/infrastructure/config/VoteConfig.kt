@@ -37,7 +37,6 @@ data class VoteConfig(
         VoteSite("Minecraft-server-list.com", "https://minecraft-server-list.com/server/521793/vote/", "MCSL"),
         VoteSite("Minecraft-MP", "https://minecraft-mp.com/server/366134/vote/", "Minecraft-MP.com"),
         VoteSite("MCServer-List.com", "https://mcserver-list.com/vote/67", "mcserver-list.com"),
-        VoteSite("Top Minecraft Servers", "https://topminecraftservers.org/vote/44909", "TopMinecraftServers"),
         VoteSite("MinecraftServers.me", "https://minecraftservers.me/server/enthusia.smp.42542/vote", "MinecraftServers.me"),
         VoteSite("BestMCServerList", "https://bestmcserverlist.net/server/enthusia-net/vote", "BestMCServerList"),
         VoteSite("CraftVote", "https://craftvote.com/server/enthusia-smp/vote", "CraftVote"),
