@@ -8,6 +8,7 @@ class RewardService(
     private val voteRepository: VoteRepository,
     private val votePartyService: VotePartyService,
     private val lang: LangService,
+    private val config: VoteSettings,
 ) {
     companion object {
         /** How long the mining multiplier lasts after activation (millis). */
@@ -30,6 +31,8 @@ class RewardService(
     /**
      * Returns the current mining multiplier. Only active if [MULTIPLIER_DURATION_MS]
      * hasn't elapsed since the last activation. VoteParty multiplier always stacks.
+     * The all-sites bonus is added on top for the same duration after completion,
+     * whatever the player's streak.
      */
     fun getMiningMultiplier(uuid: UUID): Double {
         val stats = voteRepository.getStats(uuid)
@@ -39,7 +42,13 @@ class RewardService(
         } else {
             1.0
         }
-        return streakMult * votePartyService.getCurrentMultiplier()
+        val completedAt = voteRepository.getAllSitesCompletedAt(uuid)
+        val allSitesBonus = if (completedAt > 0 && System.currentTimeMillis() - completedAt < MULTIPLIER_DURATION_MS) {
+            config.allSitesBonusMultiplier
+        } else {
+            0.0
+        }
+        return streakMult * votePartyService.getCurrentMultiplier() + allSitesBonus
     }
 
     fun streakMultiplier(streak: Int): Double = when {

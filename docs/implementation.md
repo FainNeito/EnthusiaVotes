@@ -83,3 +83,7 @@ The regression suite covers shared-address claims, a rejected bank payment follo
 ## Vote leaderboard and broadcast preference
 
 `/votetop` uses names from existing vote history. Legacy locale overrides using `<uuid>` receive the name as well. `/vote broadcasts` toggles public voting chat for the player, and `on` and `off` set it explicitly. The database adds a table of opted-out UUIDs. There is no extra database read for broadcast recipients. On the existing SMP deployment, merge `vote.broadcasts_*` and the themed `votetop` lifetime entries into the host locale override when installing the build. No new root command is needed in CommandWhitelist. Verify normal-player command access, delivery to an opted-in player, and suppression for an opted-out player in-game.
+
+## All-sites bonus
+
+The `all_sites_bonus` table holds each player's latest completion time. It gates the gold to once per server day and drives the 20-minute mining bonus. It is added on startup; no manual migration is needed. The bonus is added after the streak and Vote Party multipliers. Verification: `AllSitesBonusTest`. Not deployed, and not verified in game.

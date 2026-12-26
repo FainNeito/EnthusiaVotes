@@ -24,6 +24,9 @@ interface VoteRepository {
     fun getMonthlyVoters(start: Instant, end: Instant, limit: Int): List<MonthlyVoter>
     fun getTotalServerVotes(): Int
     fun getTodaysServices(uuid: UUID): Set<String>
+    /** Epoch millis of the player's latest all-sites completion, or 0 if none. */
+    fun getAllSitesCompletedAt(uuid: UUID): Long
+    fun recordAllSitesCompletion(uuid: UUID, completedAt: Long)
     fun savePartyState(state: VotePartyState)
     fun loadPartyState(): VotePartyState?
     fun queueOfflineGold(uuid: UUID, gold: Int)

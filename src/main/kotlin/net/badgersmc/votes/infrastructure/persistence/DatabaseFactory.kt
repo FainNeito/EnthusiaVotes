@@ -90,6 +90,12 @@ object OfflineVoteTable : Table("offline_votes") {
     override val primaryKey = PrimaryKey(playerUuid)
 }
 
+object AllSitesBonusTable : Table("all_sites_bonus") {
+    val playerUuid = varchar("player_uuid", 36)
+    val completedAt = long("completed_at")
+    override val primaryKey = PrimaryKey(playerUuid)
+}
+
 object VotePartyTable : Table("vote_party") {
     val active = bool("active")
     val currentVotes = integer("current_votes")
@@ -129,7 +135,7 @@ object Migrations {
             SchemaUtils.create(
                 VoteTable, PlayerStatsTable, OfflineVoteTable, VotePartyTable,
                 NameMcRewardTable, NameMcGoldTable, NameMcAddressSecretTable,
-                MutedVoteBroadcastTable,
+                MutedVoteBroadcastTable, AllSitesBonusTable,
             )
 
             // Manual column additions for upgrades (SQLite doesn't support MODIFY COLUMN).

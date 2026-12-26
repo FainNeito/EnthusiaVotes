@@ -59,3 +59,6 @@ WHEN a player views the lifetime leaderboard THE SYSTEM SHALL display the latest
 
 ### REQ-018 — Vote broadcast preference
 WHEN a player runs `/vote broadcasts [on|off]` THE SYSTEM SHALL change that player's saved vote broadcast preference. With no argument after `broadcasts`, the command SHALL toggle it. The default SHALL be on. The preference SHALL apply to public vote, reminder, party, monthly standings, and NameMC chat announcements while preserving private messages and reward processing.
+
+### REQ-019 — All-sites bonus
+WHEN a player has voted on every site with a configured Votifier service name on the same server day THE SYSTEM SHALL award `all-sites-bonus-gold` once for that day, queuing it for the next login if the player is offline. THE SYSTEM SHALL add `all-sites-bonus-multiplier` to the player's mining multiplier for 20 minutes from the completing vote, whatever the player's streak, and SHALL keep that window across restarts.
