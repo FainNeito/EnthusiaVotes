@@ -7,6 +7,9 @@ import net.badgersmc.votes.domain.VoteRecord
 import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.Sound
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.UUID
 
 class VoteService(
@@ -40,26 +43,25 @@ class VoteService(
         repo.saveVote(record)
 
         val player = Bukkit.getPlayer(playerUuid)
-        val allSitesComplete: Boolean
         if (player != null) {
             // Audio cue for individual vote (tabbed-out voters)
             try { player.playSound(player.location, voteSound, 1.0f, 1.0f) } catch (_: Exception) {}
+        }
 
-            // Only sites with a Votifier service name can be checked for a vote.
-            val todaysServices = repo.getTodaysServices(playerUuid)
-            val trackedSites = config.voteSites.filter { it.serviceName.isNotBlank() }
-            val matchedSites = trackedSites.count { it.serviceName in todaysServices }
-            allSitesComplete = trackedSites.isNotEmpty() && matchedSites >= trackedSites.size
-            if (allSitesComplete) {
-                gold += config.allSitesBonusGold
+        // Awarded online or offline, but only once per day.
+        if (completesAllSites(playerUuid, record.timestamp)) {
+            repo.recordAllSitesCompletion(playerUuid, record.timestamp.toEpochMilli())
+            gold += config.allSitesBonusGold
+            if (player != null) {
                 try { player.playSound(player.location, allSitesSound, 1.0f, 1.0f) } catch (_: Exception) {}
                 val bonusMsg = lang.msg("voteparty.all_sites_bonus", "bonus" to config.allSitesBonusGold.toString())
                 player.sendMessage(bonusMsg)
             }
+        }
 
+        if (player != null) {
             goldDelivery.deliver(playerUuid, gold)
         } else {
-            allSitesComplete = false
             repo.queueOfflineGold(playerUuid, gold)
         }
 
@@ -77,8 +79,7 @@ class VoteService(
         val newStats = repo.getStats(playerUuid)
         rewardService.tryActivateMultiplier(playerUuid, newStats.currentStreak)
 
-        val baseMultiplier = rewardService.getMiningMultiplier(playerUuid)
-        val multiplier = if (allSitesComplete) baseMultiplier + config.allSitesBonusMultiplier else baseMultiplier
+        val multiplier = rewardService.getMiningMultiplier(playerUuid)
 
         val message = rewardService.buildVoteMessage(
             playerName,
@@ -99,6 +100,17 @@ class VoteService(
             broadcastMessage = message,
         )
     }
+
+    private fun completesAllSites(uuid: UUID, now: Instant): Boolean {
+        // Only sites with a Votifier service name can be checked for a vote.
+        val trackedServices = config.voteSites.map { it.serviceName }.filter { it.isNotBlank() }
+        if (trackedServices.isEmpty()) return false
+        val completedAt = repo.getAllSitesCompletedAt(uuid)
+        if (completedAt > 0 && dayOf(Instant.ofEpochMilli(completedAt)) == dayOf(now)) return false
+        return repo.getTodaysServices(uuid).containsAll(trackedServices)
+    }
+
+    private fun dayOf(instant: Instant): LocalDate = LocalDate.ofInstant(instant, ZoneId.systemDefault())
 }
 
 data class VoteResult(

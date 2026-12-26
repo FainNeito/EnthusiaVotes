@@ -251,6 +251,27 @@ class SqliteVoteRepository(
         }
     }
 
+    override fun getAllSitesCompletedAt(uuid: UUID): Long = transaction(db) {
+        AllSitesBonusTable.selectAll()
+            .where { AllSitesBonusTable.playerUuid eq uuid.toString() }
+            .singleOrNull()
+            ?.get(AllSitesBonusTable.completedAt) ?: 0L
+    }
+
+    override fun recordAllSitesCompletion(uuid: UUID, completedAt: Long) {
+        transaction(db) {
+            val updated = AllSitesBonusTable.update({ AllSitesBonusTable.playerUuid eq uuid.toString() }) {
+                it[AllSitesBonusTable.completedAt] = completedAt
+            }
+            if (updated == 0) {
+                AllSitesBonusTable.insert {
+                    it[playerUuid] = uuid.toString()
+                    it[AllSitesBonusTable.completedAt] = completedAt
+                }
+            }
+        }
+    }
+
     override fun savePartyState(state: VotePartyState) {
         transaction(db) {
             VotePartyTable.deleteAll()

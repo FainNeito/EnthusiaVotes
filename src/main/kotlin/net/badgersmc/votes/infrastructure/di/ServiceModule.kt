@@ -159,7 +159,7 @@ class ServiceModule(
     }
 
     val rewardService: RewardService by lazy {
-        RewardService(voteRepository, votePartyService, lang)
+        RewardService(voteRepository, votePartyService, lang, voteConfig)
     }
 
     val voteBroadcaster: BukkitVoteBroadcaster by lazy {
