@@ -135,6 +135,12 @@ class SqliteVoteRepository(
             }
     }
 
+    override fun getFirstVoteAt(): Instant? = transaction(db) {
+        val first = VoteTable.timestamp.min()
+        VoteTable.select(first).where { VoteTable.timestamp greater 0L }
+            .single()[first]?.let(Instant::ofEpochSecond)
+    }
+
     override fun getLatestVoterName(uuid: UUID): String? = transaction(db) {
         VoteTable.select(VoteTable.playerName)
             .where { VoteTable.playerUuid eq uuid.toString() }

@@ -22,6 +22,8 @@ interface VoteRepository {
     fun getMutedVoteBroadcasts(): Set<UUID>
     fun setVoteBroadcasts(uuid: UUID, enabled: Boolean)
     fun getMonthlyVoters(start: Instant, end: Instant, limit: Int): List<MonthlyVoter>
+    /** When the oldest recorded vote was cast, or null if there are none. */
+    fun getFirstVoteAt(): Instant?
     fun getTotalServerVotes(): Int
     fun getTodaysServices(uuid: UUID): Set<String>
     /** Epoch millis of the player's latest all-sites completion, or 0 if none. */
