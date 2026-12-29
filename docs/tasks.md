@@ -166,6 +166,12 @@
 - [x] Include mining multiplier and duration when active; use orange/gold Enthusia colors
 - [x] Document fork-to-parent synchronization in `AGENTS.md`
 
+### TASK-020 — Website vote standings
+**Tag:** TDD
+**References:** REQ-020
+**Evidence:** `WebsiteVoteStandingsTest`. Not deployed.
+- [x] `EnthusiaVotesPlugin.websiteMonthlyVotes(long)` for MaceGuard's website export
+
 ## Pending
 
 *(all tasks complete)*

@@ -1,5 +1,6 @@
 package net.badgersmc.votes.infrastructure.bukkit
 
+import net.badgersmc.votes.application.WebsiteVoteStandings
 import net.badgersmc.votes.infrastructure.config.MariaDbConfig
 import net.badgersmc.votes.infrastructure.config.StorageConfig
 import net.badgersmc.votes.infrastructure.di.ServiceModule
@@ -11,6 +12,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.server.PluginEnableEvent
 import org.bukkit.plugin.java.JavaPlugin
+import java.time.Instant
 
 class EnthusiaVotesPlugin : JavaPlugin() {
 
@@ -22,6 +24,7 @@ class EnthusiaVotesPlugin : JavaPlugin() {
     internal var proxiedDeliveryService: ProxiedDeliveryService? = null
         private set
     private var placeholdersRegistered = false
+    private val websiteStandings by lazy { WebsiteVoteStandings(services.voteRepository) }
 
     override fun onEnable() {
         saveDefaultConfig()
@@ -101,6 +104,12 @@ class EnthusiaVotesPlugin : JavaPlugin() {
         databaseFactory?.close()
         databaseFactory = null
     }
+
+    /**
+     * Called by MaceGuard's website export through reflection, off the server thread.
+     * Returns `month`, `items` and `history` with public names and vote counts only.
+     */
+    fun websiteMonthlyVotes(nowMillis: Long): Map<String, Any> = websiteStandings.at(Instant.ofEpochMilli(nowMillis))
 
     private fun registerPlaceholders() {
         if (placeholdersRegistered) return

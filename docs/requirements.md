@@ -62,3 +62,6 @@ WHEN a player runs `/vote broadcasts [on|off]` THE SYSTEM SHALL change that play
 
 ### REQ-019 — All-sites bonus
 WHEN a player has voted on every site with a configured Votifier service name on the same server day THE SYSTEM SHALL award `all-sites-bonus-gold` once for that day, queuing it for the next login if the player is offline. THE SYSTEM SHALL add `all-sites-bonus-multiplier` to the player's mining multiplier for 20 minutes from the completing vote, whatever the player's streak, and SHALL keep that window across restarts.
+
+### REQ-020 — Website vote standings
+WHEN MaceGuard's website export asks for the monthly standings THE SYSTEM SHALL return the top ten names and vote counts for the current UTC month and each earlier month with votes, ranked like `/votetop month`. Names with characters the website refuses SHALL read `Unknown player`. Player UUIDs, voting sites, and vote times SHALL NOT be returned. Only a finished month MAY be cached.
